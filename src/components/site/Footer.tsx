@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Twitter } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Instagram } from "lucide-react";
 
 export function Footer() {
   return (
@@ -13,9 +13,13 @@ export function Footer() {
           Let's <span className="text-gradient">connect</span>.
         </div>
         <div className="flex gap-2">
-          {[Github, Linkedin, Twitter].map((I, i) => (
-            <a key={i} href="#" className="glass grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:text-neon-cyan">
-              <I className="h-4 w-4" />
+          {[
+            { Icon: Github, href: "https://github.com/anujverse" },
+            { Icon: Linkedin, href: "https://www.linkedin.com/in/anuj-yadav-b94359327/" },
+            { Icon: Instagram, href: "https://www.instagram.com/anuj_y.a.d.a.v?igsi=ZW1vbGZudXJka3p2" }
+          ].map((item, i) => (
+            <a key={i} href={item.href} target="_blank" rel="noopener noreferrer" className="glass grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:text-neon-cyan">
+              <item.Icon className="h-4 w-4" />
             </a>
           ))}
         </div>

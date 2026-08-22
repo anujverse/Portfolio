@@ -5,7 +5,7 @@ import { Sparkles, TrendingUp, Rocket, Code2, BookOpen, ChevronRight } from "luc
 
 const items = [
   {
-    y: "2026 — Present",
+    y: "May 2026 — Aug 2026",
     role: "Data Analyst Intern",
     company: "Graphura India Private Limited",
     desc: "Working on data analysis, SQL queries, and building Power BI dashboards for business insights.",

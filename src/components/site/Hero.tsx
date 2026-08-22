@@ -69,7 +69,7 @@ export function Hero() {
               View selected work
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <a href="#contact"
+            <a href="/Anuj_cv_Da.pdf" download="Anuj_CV_DA.pdf" target="_blank" rel="noopener noreferrer"
               className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-white/10">
               <Download className="h-4 w-4" /> Resume
             </a>
@@ -81,13 +81,20 @@ export function Hero() {
             {[
               { k: "BCA", v: "Student at MERI" },
               { k: "3+", v: "Projects shipped" },
-              { k: "2", v: "Certificates earned" },
-            ].map((s) => (
-              <div key={s.v} className="glass rounded-2xl px-4 py-3">
-                <div className="text-2xl font-semibold text-gradient" style={{ fontFamily: "Space Grotesk" }}>{s.k}</div>
-                <div className="text-xs text-muted-foreground">{s.v}</div>
-              </div>
-            ))}
+              { k: "2", v: "Certificates earned", href: "#certificates" },
+            ].map((s) =>
+              s.href ? (
+                <a key={s.v} href={s.href} className="glass rounded-2xl px-4 py-3 hover:border-neon-cyan/50 hover:shadow-[0_0_15px_rgba(0,242,254,0.15)] transition-all block">
+                  <div className="text-2xl font-semibold text-gradient" style={{ fontFamily: "Space Grotesk" }}>{s.k}</div>
+                  <div className="text-xs text-muted-foreground">{s.v}</div>
+                </a>
+              ) : (
+                <div key={s.v} className="glass rounded-2xl px-4 py-3">
+                  <div className="text-2xl font-semibold text-gradient" style={{ fontFamily: "Space Grotesk" }}>{s.k}</div>
+                  <div className="text-xs text-muted-foreground">{s.v}</div>
+                </div>
+              )
+            )}
           </motion.div>
         </div>
 

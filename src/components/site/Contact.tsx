@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "./Section";
 import { ClientOnly } from "./ClientOnly";
 import { LazyCanvas } from "./LazyCanvas";
 import { ContactScene } from "./ContactScene";
-import { Mail, Linkedin, Send, MapPin, Check, Sparkles, Loader2 } from "lucide-react";
+import { Mail, Linkedin, Send, MapPin, Check, Sparkles, Loader2, Phone, Instagram } from "lucide-react";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { sendEmail } from "@/lib/email";
 import { toast } from "sonner";
@@ -82,8 +82,10 @@ export function Contact() {
               <ContactScene />
             </ClientOnly>
           </LazyCanvas>
-          <Info icon={Mail} label="Email" value="anujyadav2624@gmail.com" />
-          <Info icon={Linkedin} label="LinkedIn" value="linkedin.com/in/anujyadav" />
+          <Info icon={Mail} label="Email" value="anujyadav2624@gmail.com" href="mailto:anujyadav2624@gmail.com" />
+          <Info icon={Phone} label="Phone" value="+91 8802512890" href="tel:+918802512890" />
+          <Info icon={Linkedin} label="LinkedIn" value="anuj-yadav-b94359327" href="https://www.linkedin.com/in/anuj-yadav-b94359327/" />
+          <Info icon={Instagram} label="Instagram" value="@anuj_y.a.d.a.v" href="https://www.instagram.com/anuj_y.a.d.a.v?igsi=ZW1vbGZudXJka3p2" />
           <div onMouseMove={spotlight.onMouseMove} className="glass group relative overflow-hidden rounded-3xl p-5">
             <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
               style={{ background: "radial-gradient(250px at var(--x,50%) var(--y,50%), oklch(0.72 0.22 295 / 0.1, transparent 60%)" }} />
@@ -122,10 +124,10 @@ function Field({ label, placeholder, type = "text", name, required }: { label: s
   );
 }
 
-function Info({ icon: Icon, label, value }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string }) {
+function Info({ icon: Icon, label, value, href }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; href?: string }) {
   const spotlight = useSpotlight();
-  return (
-    <div onMouseMove={spotlight.onMouseMove} className="glass group relative flex items-center gap-4 rounded-2xl p-4 overflow-hidden">
+  const content = (
+    <>
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
         style={{ background: "radial-gradient(120px at var(--x,50%) var(--y,50%), oklch(0.72 0.22 295 / 0.12), transparent 60%)" }} />
       <div className="relative z-10 flex items-center gap-4 w-full">
@@ -137,6 +139,16 @@ function Info({ icon: Icon, label, value }: { icon: React.ComponentType<{ classN
           <div className="text-sm font-medium">{value}</div>
         </div>
       </div>
+    </>
+  );
+
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" onMouseMove={spotlight.onMouseMove} className="glass group relative flex items-center gap-4 rounded-2xl p-4 overflow-hidden hover:border-neon-cyan/50 hover:shadow-[0_0_15px_rgba(0,242,254,0.15)] transition-all block">
+      {content}
+    </a>
+  ) : (
+    <div onMouseMove={spotlight.onMouseMove} className="glass group relative flex items-center gap-4 rounded-2xl p-4 overflow-hidden">
+      {content}
     </div>
   );
 }
