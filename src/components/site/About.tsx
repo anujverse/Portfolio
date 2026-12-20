@@ -5,7 +5,7 @@ import { Github, Linkedin, Twitter, MapPin, Rocket, Sparkles, BookOpen, Database
 import { useSpotlight } from "@/hooks/use-spotlight";
 
 const facts = [
-  { icon: Rocket, label: "Certificates earned", value: 2 },
+  { icon: Rocket, label: "Certificates earned", value: 3 },
   { icon: BookOpen, label: "Tech club member", value: 1 },
   { icon: MapPin, label: "Based in", value: "Delhi" },
 ];
@@ -194,6 +194,11 @@ export function About() {
                     title: "Prompt Engineering Certificate",
                     org: "NSDC",
                     img: "/nsdc cert.png",
+                  },
+                  {
+                    title: "GenAI Powered Data Analytics Job Simulation",
+                    org: "Tata · Forage",
+                    img: "/tata-cert.png",
                   },
                 ].map((cert) => (
                   <div
