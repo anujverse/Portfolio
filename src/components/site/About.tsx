@@ -5,7 +5,7 @@ import { Github, Linkedin, Twitter, MapPin, Rocket, Sparkles, BookOpen, Database
 import { useSpotlight } from "@/hooks/use-spotlight";
 
 const facts = [
-  { icon: Rocket, label: "Certificates earned", value: 3 },
+  { icon: Rocket, label: "Certificates earned", value: 4 },
   { icon: BookOpen, label: "Tech club member", value: 1 },
   { icon: MapPin, label: "Based in", value: "Delhi" },
 ];
@@ -199,6 +199,11 @@ export function About() {
                     title: "GenAI Powered Data Analytics Job Simulation",
                     org: "Tata · Forage",
                     img: "/tata-cert.png",
+                  },
+                  {
+                    title: "Data Analytics Job Simulation",
+                    org: "Deloitte",
+                    img: "/deloitte-cert.png",
                   },
                 ].map((cert) => (
                   <div

@@ -69,7 +69,7 @@ export function Hero() {
               View selected work
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <a href="/Anuj_CV_2.0.pdf" download="Anuj_CV_2.0.pdf" target="_blank" rel="noopener noreferrer"
+            <a href="/Anuj_CV_2.1.pdf" download="Anuj_CV_2.1.pdf" target="_blank" rel="noopener noreferrer"
               className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-white/10">
               <Download className="h-4 w-4" /> Resume
             </a>
@@ -81,7 +81,7 @@ export function Hero() {
             {[
               { k: "BCA", v: "Student at MERI" },
               { k: "3+", v: "Projects shipped" },
-              { k: "3", v: "Certificates earned", href: "#certificates" },
+              { k: "4", v: "Certificates earned", href: "#certificates" },
             ].map((s) =>
               s.href ? (
                 <a key={s.v} href={s.href} className="glass rounded-2xl px-4 py-3 hover:border-neon-cyan/50 hover:shadow-[0_0_15px_rgba(0,242,254,0.15)] transition-all block">
